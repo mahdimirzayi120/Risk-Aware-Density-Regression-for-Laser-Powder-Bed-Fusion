@@ -1,0 +1,67 @@
+{
+ "baselines": {
+  "Mean": {},
+  "OLS-raw": {
+   "lam": 1e-06
+  },
+  "Ridge-raw": {
+   "lam": 10000.0
+  },
+  "Ridge-RSM": {
+   "lam": 10000.0
+  },
+  "KNN": {
+   "k": 100
+  },
+  "KRR-RBF": {
+   "lam": 0.3,
+   "g": 0.15
+  },
+  "ExtraTrees": {
+   "leaf": 1
+  },
+  "Logistic-RSM": {
+   "C": 0.001
+  },
+  "DenseWeight-Ridge": {
+   "lam": 10000.0,
+   "dw": 0.5
+  }
+ },
+ "C-TDWR": {
+  "alpha": 2.0,
+  "gamma": 0.0,
+  "wmax": 1.0
+ },
+ "shift": 0.25,
+ "RI": {
+  "hp": {
+   "lam": 1.0,
+   "g": 0.15,
+   "rho": 1.0
+  },
+  "loss": {
+   "alpha": 1.0,
+   "gamma": 0.0,
+   "wmax": 2.0
+  },
+  "shift": 0.5,
+  "loss_prespecified": {
+   "alpha": 5.0,
+   "gamma": 0.0,
+   "wmax": 2.0
+  }
+ },
+ "analysis_plan": {
+  "primary": "FAR at tau=95 without extra threshold, C-TDWR vs unmodified KRR, zero-shot, all test rows; read with TAR and RMSE",
+  "secondary": [
+   "C-TDWR vs KRR+shift",
+   "TOE-RMSE",
+   "far_macro (mean over papers), because one paper holds 52 of 80 test defects",
+   "k-shot, k in 0,3,5,10"
+  ],
+  "uncertainty": "paper-cluster bootstrap, 95% percentile interval",
+  "test_openings_allowed": 1
+ },
+ "data_sha256": "554e59fca4b117bc8a1b2ce4476c6911eba0a43bdb64e87be287c33cf5ea56e2"
+}

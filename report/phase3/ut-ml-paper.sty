@@ -1,0 +1,27 @@
+% Original course style inspired by two-column conference papers.
+% Not an official ACL/EMNLP style or submission policy.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ut-ml-paper}[2026/12/26 UT ML course paper style]
+\RequirePackage[letterpaper,top=0.85in,bottom=0.85in,left=0.8in,right=0.8in]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{mathptmx}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx,booktabs}
+\RequirePackage[round,authoryear]{natbib}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{url}
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{4pt}
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\bibsep}{2pt}
+\setlength{\emergencystretch}{1em}
+\urlstyle{same}
+\newcommand{\projectmeta}[4]{\small\textit{#1}\\[2pt] Mentor: #2\\[2pt] GitHub: \href{#3}{\nolinkurl{#3}}\\[2pt] Submitted revision: \texttt{#4}}
+\renewcommand{\abstractname}{Abstract}
+\pagestyle{plain}

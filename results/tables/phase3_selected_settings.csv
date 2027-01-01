@@ -1,0 +1,561 @@
+scheme,seed,fold,base,variant,lam,alpha,gamma,wmax,iters,shift,g
+lpo,0,0,Ridge-RSM,base,10000.0,,,,,,
+lpo,0,0,Ridge-RSM,C-TDWR (full),10000.0,1.0,20.0,1.0,4.0,,
+lpo,0,0,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,0,0,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,0,0,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,0,0,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,0,0,Ridge-RSM,base + shift,10000.0,,,,,0.75,
+lpo,0,0,KRR-RBF,base,3.0,,,,,,0.15
+lpo,0,0,KRR-RBF,C-TDWR (full),3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,0,0,KRR-RBF,weights only,3.0,,,,,,0.15
+lpo,0,0,KRR-RBF,asymmetry only,3.0,,,,,,0.15
+lpo,0,0,KRR-RBF,crossing only,3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,0,0,KRR-RBF,weights+asymmetry,3.0,,,,,,0.15
+lpo,0,0,KRR-RBF,base + shift,3.0,,,,,0.25,0.15
+lpo,0,1,Ridge-RSM,base,10000.0,,,,,,
+lpo,0,1,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,0,1,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,0,1,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,0,1,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,0,1,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,0,1,Ridge-RSM,base + shift,10000.0,,,,,0.75,
+lpo,0,1,KRR-RBF,base,1.0,,,,,,0.15
+lpo,0,1,KRR-RBF,C-TDWR (full),1.0,1.0,1.0,2.0,2.0,,0.15
+lpo,0,1,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,0,1,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,0,1,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,0,1,KRR-RBF,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,0,1,KRR-RBF,base + shift,1.0,,,,,0.5,0.15
+lpo,0,2,Ridge-RSM,base,1000.0,,,,,,
+lpo,0,2,Ridge-RSM,C-TDWR (full),1000.0,1.0,20.0,1.0,4.0,,
+lpo,0,2,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,0,2,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,0,2,Ridge-RSM,crossing only,1000.0,1.0,20.0,1.0,4.0,,
+lpo,0,2,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,0,2,Ridge-RSM,base + shift,1000.0,,,,,0.5,
+lpo,0,2,KRR-RBF,base,0.3,,,,,,0.15
+lpo,0,2,KRR-RBF,C-TDWR (full),0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,0,2,KRR-RBF,weights only,0.3,,,,,,0.15
+lpo,0,2,KRR-RBF,asymmetry only,0.3,,,,,,0.15
+lpo,0,2,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,0,2,KRR-RBF,weights+asymmetry,0.3,,,,,,0.15
+lpo,0,2,KRR-RBF,base + shift,0.3,,,,,0.5,0.15
+lpo,0,3,Ridge-RSM,base,10000.0,,,,,,
+lpo,0,3,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,0,3,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,0,3,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,0,3,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,0,3,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,0,3,Ridge-RSM,base + shift,10000.0,,,,,0.5,
+lpo,0,3,KRR-RBF,base,0.1,,,,,,0.05
+lpo,0,3,KRR-RBF,C-TDWR (full),0.1,2.0,0.0,1.0,3.0,,0.05
+lpo,0,3,KRR-RBF,weights only,0.1,1.0,0.0,2.0,0.0,,0.05
+lpo,0,3,KRR-RBF,asymmetry only,0.1,2.0,0.0,1.0,3.0,,0.05
+lpo,0,3,KRR-RBF,crossing only,0.1,1.0,1.0,1.0,2.0,,0.05
+lpo,0,3,KRR-RBF,weights+asymmetry,0.1,2.0,0.0,1.0,3.0,,0.05
+lpo,0,3,KRR-RBF,base + shift,0.1,,,,,0.75,0.05
+lpo,0,4,Ridge-RSM,base,10000.0,,,,,,
+lpo,0,4,Ridge-RSM,C-TDWR (full),10000.0,1.0,20.0,1.0,4.0,,
+lpo,0,4,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,0,4,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,0,4,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,0,4,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,0,4,Ridge-RSM,base + shift,10000.0,,,,,1.0,
+lpo,0,4,KRR-RBF,base,0.3,,,,,,0.4
+lpo,0,4,KRR-RBF,C-TDWR (full),0.3,1.0,20.0,1.0,3.0,,0.4
+lpo,0,4,KRR-RBF,weights only,0.3,,,,,,0.4
+lpo,0,4,KRR-RBF,asymmetry only,0.3,,,,,,0.4
+lpo,0,4,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,3.0,,0.4
+lpo,0,4,KRR-RBF,weights+asymmetry,0.3,,,,,,0.4
+lpo,0,4,KRR-RBF,base + shift,0.3,,,,,0.0,0.4
+lpo,1,5,Ridge-RSM,base,1000.0,,,,,,
+lpo,1,5,Ridge-RSM,C-TDWR (full),1000.0,1.0,1.0,1.0,3.0,,
+lpo,1,5,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,1,5,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,1,5,Ridge-RSM,crossing only,1000.0,1.0,1.0,1.0,3.0,,
+lpo,1,5,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,1,5,Ridge-RSM,base + shift,1000.0,,,,,0.5,
+lpo,1,5,KRR-RBF,base,1.0,,,,,,0.05
+lpo,1,5,KRR-RBF,C-TDWR (full),1.0,2.0,5.0,1.0,4.0,,0.05
+lpo,1,5,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.05
+lpo,1,5,KRR-RBF,asymmetry only,1.0,,,,,,0.05
+lpo,1,5,KRR-RBF,crossing only,1.0,1.0,1.0,1.0,3.0,,0.05
+lpo,1,5,KRR-RBF,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,0.05
+lpo,1,5,KRR-RBF,base + shift,1.0,,,,,0.5,0.05
+lpo,1,6,Ridge-RSM,base,10000.0,,,,,,
+lpo,1,6,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,1,6,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,1,6,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,1,6,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,1,6,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,1,6,Ridge-RSM,base + shift,10000.0,,,,,0.5,
+lpo,1,6,KRR-RBF,base,0.3,,,,,,0.15
+lpo,1,6,KRR-RBF,C-TDWR (full),0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,6,KRR-RBF,weights only,0.3,1.0,0.0,2.0,0.0,,0.15
+lpo,1,6,KRR-RBF,asymmetry only,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,6,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,1,6,KRR-RBF,weights+asymmetry,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,6,KRR-RBF,base + shift,0.3,,,,,0.25,0.15
+lpo,1,7,Ridge-RSM,base,10000.0,,,,,,
+lpo,1,7,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,1,7,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,1,7,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,1,7,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,1,7,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,1,7,Ridge-RSM,base + shift,10000.0,,,,,0.5,
+lpo,1,7,KRR-RBF,base,3.0,,,,,,0.15
+lpo,1,7,KRR-RBF,C-TDWR (full),3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,1,7,KRR-RBF,weights only,3.0,,,,,,0.15
+lpo,1,7,KRR-RBF,asymmetry only,3.0,,,,,,0.15
+lpo,1,7,KRR-RBF,crossing only,3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,1,7,KRR-RBF,weights+asymmetry,3.0,,,,,,0.15
+lpo,1,7,KRR-RBF,base + shift,3.0,,,,,0.5,0.15
+lpo,1,8,Ridge-RSM,base,10.0,,,,,,
+lpo,1,8,Ridge-RSM,C-TDWR (full),10.0,1.0,0.0,2.0,0.0,,
+lpo,1,8,Ridge-RSM,weights only,10.0,1.0,0.0,2.0,0.0,,
+lpo,1,8,Ridge-RSM,asymmetry only,10.0,2.0,0.0,1.0,4.0,,
+lpo,1,8,Ridge-RSM,crossing only,10.0,,,,,,
+lpo,1,8,Ridge-RSM,weights+asymmetry,10.0,1.0,0.0,2.0,0.0,,
+lpo,1,8,Ridge-RSM,base + shift,10.0,,,,,0.75,
+lpo,1,8,KRR-RBF,base,0.3,,,,,,0.05
+lpo,1,8,KRR-RBF,C-TDWR (full),0.3,2.0,5.0,1.0,3.0,,0.05
+lpo,1,8,KRR-RBF,weights only,0.3,1.0,0.0,2.0,0.0,,0.05
+lpo,1,8,KRR-RBF,asymmetry only,0.3,2.0,0.0,1.0,3.0,,0.05
+lpo,1,8,KRR-RBF,crossing only,0.3,1.0,1.0,1.0,2.0,,0.05
+lpo,1,8,KRR-RBF,weights+asymmetry,0.3,2.0,0.0,1.0,3.0,,0.05
+lpo,1,8,KRR-RBF,base + shift,0.3,,,,,0.5,0.05
+lpo,1,9,Ridge-RSM,base,10000.0,,,,,,
+lpo,1,9,Ridge-RSM,C-TDWR (full),10000.0,1.0,20.0,1.0,4.0,,
+lpo,1,9,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,1,9,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,1,9,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,1,9,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,1,9,Ridge-RSM,base + shift,10000.0,,,,,1.0,
+lpo,1,9,KRR-RBF,base,0.3,,,,,,0.15
+lpo,1,9,KRR-RBF,C-TDWR (full),0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,9,KRR-RBF,weights only,0.3,1.0,0.0,2.0,0.0,,0.15
+lpo,1,9,KRR-RBF,asymmetry only,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,9,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,1,9,KRR-RBF,weights+asymmetry,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,1,9,KRR-RBF,base + shift,0.3,,,,,0.5,0.15
+lpo,2,10,Ridge-RSM,base,10000.0,,,,,,
+lpo,2,10,Ridge-RSM,C-TDWR (full),10000.0,1.0,20.0,1.0,4.0,,
+lpo,2,10,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,2,10,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,2,10,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,2,10,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,2,10,Ridge-RSM,base + shift,10000.0,,,,,0.5,
+lpo,2,10,KRR-RBF,base,1.0,,,,,,0.15
+lpo,2,10,KRR-RBF,C-TDWR (full),1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,2,10,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,2,10,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,2,10,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,2,10,KRR-RBF,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,2,10,KRR-RBF,base + shift,1.0,,,,,0.25,0.15
+lpo,2,11,Ridge-RSM,base,10000.0,,,,,,
+lpo,2,11,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,2.0,,
+lpo,2,11,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,2,11,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,2,11,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,2.0,,
+lpo,2,11,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,2,11,Ridge-RSM,base + shift,10000.0,,,,,1.0,
+lpo,2,11,KRR-RBF,base,1.0,,,,,,0.4
+lpo,2,11,KRR-RBF,C-TDWR (full),1.0,1.0,20.0,1.0,3.0,,0.4
+lpo,2,11,KRR-RBF,weights only,1.0,,,,,,0.4
+lpo,2,11,KRR-RBF,asymmetry only,1.0,,,,,,0.4
+lpo,2,11,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.4
+lpo,2,11,KRR-RBF,weights+asymmetry,1.0,,,,,,0.4
+lpo,2,11,KRR-RBF,base + shift,1.0,,,,,0.25,0.4
+lpo,2,12,Ridge-RSM,base,10000.0,,,,,,
+lpo,2,12,Ridge-RSM,C-TDWR (full),10000.0,1.0,1.0,1.0,2.0,,
+lpo,2,12,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,2,12,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,2,12,Ridge-RSM,crossing only,10000.0,1.0,1.0,1.0,2.0,,
+lpo,2,12,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,2,12,Ridge-RSM,base + shift,10000.0,,,,,0.0,
+lpo,2,12,KRR-RBF,base,1.0,,,,,,0.05
+lpo,2,12,KRR-RBF,C-TDWR (full),1.0,1.0,5.0,1.0,3.0,,0.05
+lpo,2,12,KRR-RBF,weights only,1.0,,,,,,0.05
+lpo,2,12,KRR-RBF,asymmetry only,1.0,,,,,,0.05
+lpo,2,12,KRR-RBF,crossing only,1.0,1.0,5.0,1.0,3.0,,0.05
+lpo,2,12,KRR-RBF,weights+asymmetry,1.0,,,,,,0.05
+lpo,2,12,KRR-RBF,base + shift,1.0,,,,,0.25,0.05
+lpo,2,13,Ridge-RSM,base,10000.0,,,,,,
+lpo,2,13,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,2,13,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,2,13,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,2,13,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,2,13,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,2,13,Ridge-RSM,base + shift,10000.0,,,,,0.5,
+lpo,2,13,KRR-RBF,base,1.0,,,,,,0.15
+lpo,2,13,KRR-RBF,C-TDWR (full),1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,2,13,KRR-RBF,weights only,1.0,,,,,,0.15
+lpo,2,13,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,2,13,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,2,13,KRR-RBF,weights+asymmetry,1.0,,,,,,0.15
+lpo,2,13,KRR-RBF,base + shift,1.0,,,,,0.25,0.15
+lpo,2,14,Ridge-RSM,base,1000.0,,,,,,
+lpo,2,14,Ridge-RSM,C-TDWR (full),1000.0,1.0,5.0,1.0,3.0,,
+lpo,2,14,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,2,14,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,2,14,Ridge-RSM,crossing only,1000.0,1.0,5.0,1.0,3.0,,
+lpo,2,14,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,2,14,Ridge-RSM,base + shift,1000.0,,,,,0.5,
+lpo,2,14,KRR-RBF,base,0.3,,,,,,0.15
+lpo,2,14,KRR-RBF,C-TDWR (full),0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,2,14,KRR-RBF,weights only,0.3,,,,,,0.15
+lpo,2,14,KRR-RBF,asymmetry only,0.3,,,,,,0.15
+lpo,2,14,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,3.0,,0.15
+lpo,2,14,KRR-RBF,weights+asymmetry,0.3,,,,,,0.15
+lpo,2,14,KRR-RBF,base + shift,0.3,,,,,0.25,0.15
+lpo,3,15,Ridge-RSM,base,10000.0,,,,,,
+lpo,3,15,Ridge-RSM,C-TDWR (full),10000.0,1.0,1.0,1.0,3.0,,
+lpo,3,15,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,3,15,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,3,15,Ridge-RSM,crossing only,10000.0,1.0,1.0,1.0,3.0,,
+lpo,3,15,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,3,15,Ridge-RSM,base + shift,10000.0,,,,,0.25,
+lpo,3,15,KRR-RBF,base,1.0,,,,,,0.15
+lpo,3,15,KRR-RBF,C-TDWR (full),1.0,1.0,1.0,2.0,2.0,,0.15
+lpo,3,15,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,15,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,3,15,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,3,15,KRR-RBF,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,15,KRR-RBF,base + shift,1.0,,,,,0.5,0.15
+lpo,3,16,Ridge-RSM,base,10000.0,,,,,,
+lpo,3,16,Ridge-RSM,C-TDWR (full),10000.0,2.0,5.0,1.0,4.0,,
+lpo,3,16,Ridge-RSM,weights only,10000.0,1.0,0.0,2.0,0.0,,
+lpo,3,16,Ridge-RSM,asymmetry only,10000.0,2.0,0.0,1.0,3.0,,
+lpo,3,16,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,3,16,Ridge-RSM,weights+asymmetry,10000.0,2.0,0.0,1.0,3.0,,
+lpo,3,16,Ridge-RSM,base + shift,10000.0,,,,,1.25,
+lpo,3,16,KRR-RBF,base,1.0,,,,,,0.15
+lpo,3,16,KRR-RBF,C-TDWR (full),1.0,2.0,5.0,1.0,3.0,,0.15
+lpo,3,16,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,16,KRR-RBF,asymmetry only,1.0,2.0,0.0,1.0,3.0,,0.15
+lpo,3,16,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,3,16,KRR-RBF,weights+asymmetry,1.0,2.0,0.0,1.0,3.0,,0.15
+lpo,3,16,KRR-RBF,base + shift,1.0,,,,,0.5,0.15
+lpo,3,17,Ridge-RSM,base,1000.0,,,,,,
+lpo,3,17,Ridge-RSM,C-TDWR (full),1000.0,1.0,20.0,1.0,4.0,,
+lpo,3,17,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,3,17,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,3,17,Ridge-RSM,crossing only,1000.0,1.0,20.0,1.0,4.0,,
+lpo,3,17,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,3,17,Ridge-RSM,base + shift,1000.0,,,,,0.25,
+lpo,3,17,KRR-RBF,base,1.0,,,,,,0.15
+lpo,3,17,KRR-RBF,C-TDWR (full),1.0,1.0,20.0,2.0,3.0,,0.15
+lpo,3,17,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,17,KRR-RBF,asymmetry only,1.0,2.0,0.0,1.0,3.0,,0.15
+lpo,3,17,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,3,17,KRR-RBF,weights+asymmetry,1.0,2.0,0.0,1.0,3.0,,0.15
+lpo,3,17,KRR-RBF,base + shift,1.0,,,,,0.75,0.15
+lpo,3,18,Ridge-RSM,base,10000.0,,,,,,
+lpo,3,18,Ridge-RSM,C-TDWR (full),10000.0,1.0,20.0,1.0,4.0,,
+lpo,3,18,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,3,18,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,3,18,Ridge-RSM,crossing only,10000.0,1.0,20.0,1.0,4.0,,
+lpo,3,18,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,3,18,Ridge-RSM,base + shift,10000.0,,,,,0.75,
+lpo,3,18,KRR-RBF,base,3.0,,,,,,0.4
+lpo,3,18,KRR-RBF,C-TDWR (full),3.0,1.0,20.0,1.0,3.0,,0.4
+lpo,3,18,KRR-RBF,weights only,3.0,,,,,,0.4
+lpo,3,18,KRR-RBF,asymmetry only,3.0,,,,,,0.4
+lpo,3,18,KRR-RBF,crossing only,3.0,1.0,20.0,1.0,3.0,,0.4
+lpo,3,18,KRR-RBF,weights+asymmetry,3.0,,,,,,0.4
+lpo,3,18,KRR-RBF,base + shift,3.0,,,,,0.25,0.4
+lpo,3,19,Ridge-RSM,base,10000.0,,,,,,
+lpo,3,19,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,3,19,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,3,19,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,3,19,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,3,19,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,3,19,Ridge-RSM,base + shift,10000.0,,,,,0.25,
+lpo,3,19,KRR-RBF,base,1.0,,,,,,0.15
+lpo,3,19,KRR-RBF,C-TDWR (full),1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,19,KRR-RBF,weights only,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,19,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,3,19,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,4.0,,0.15
+lpo,3,19,KRR-RBF,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,0.15
+lpo,3,19,KRR-RBF,base + shift,1.0,,,,,0.25,0.15
+lpo,4,20,Ridge-RSM,base,10.0,,,,,,
+lpo,4,20,Ridge-RSM,C-TDWR (full),10.0,2.0,5.0,2.0,4.0,,
+lpo,4,20,Ridge-RSM,weights only,10.0,1.0,0.0,4.0,0.0,,
+lpo,4,20,Ridge-RSM,asymmetry only,10.0,2.0,0.0,1.0,3.0,,
+lpo,4,20,Ridge-RSM,crossing only,10.0,1.0,20.0,1.0,4.0,,
+lpo,4,20,Ridge-RSM,weights+asymmetry,10.0,2.0,0.0,2.0,3.0,,
+lpo,4,20,Ridge-RSM,base + shift,10.0,,,,,0.75,
+lpo,4,20,KRR-RBF,base,1.0,,,,,,0.15
+lpo,4,20,KRR-RBF,C-TDWR (full),1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,4,20,KRR-RBF,weights only,1.0,,,,,,0.15
+lpo,4,20,KRR-RBF,asymmetry only,1.0,,,,,,0.15
+lpo,4,20,KRR-RBF,crossing only,1.0,1.0,20.0,1.0,3.0,,0.15
+lpo,4,20,KRR-RBF,weights+asymmetry,1.0,,,,,,0.15
+lpo,4,20,KRR-RBF,base + shift,1.0,,,,,0.25,0.15
+lpo,4,21,Ridge-RSM,base,1000.0,,,,,,
+lpo,4,21,Ridge-RSM,C-TDWR (full),1000.0,1.0,5.0,1.0,3.0,,
+lpo,4,21,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,4,21,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,4,21,Ridge-RSM,crossing only,1000.0,1.0,5.0,1.0,3.0,,
+lpo,4,21,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,4,21,Ridge-RSM,base + shift,1000.0,,,,,0.5,
+lpo,4,21,KRR-RBF,base,1.0,,,,,,0.05
+lpo,4,21,KRR-RBF,C-TDWR (full),1.0,1.0,1.0,1.0,3.0,,0.05
+lpo,4,21,KRR-RBF,weights only,1.0,,,,,,0.05
+lpo,4,21,KRR-RBF,asymmetry only,1.0,,,,,,0.05
+lpo,4,21,KRR-RBF,crossing only,1.0,1.0,1.0,1.0,3.0,,0.05
+lpo,4,21,KRR-RBF,weights+asymmetry,1.0,,,,,,0.05
+lpo,4,21,KRR-RBF,base + shift,1.0,,,,,0.5,0.05
+lpo,4,22,Ridge-RSM,base,10000.0,,,,,,
+lpo,4,22,Ridge-RSM,C-TDWR (full),10000.0,1.0,5.0,1.0,3.0,,
+lpo,4,22,Ridge-RSM,weights only,10000.0,,,,,,
+lpo,4,22,Ridge-RSM,asymmetry only,10000.0,,,,,,
+lpo,4,22,Ridge-RSM,crossing only,10000.0,1.0,5.0,1.0,3.0,,
+lpo,4,22,Ridge-RSM,weights+asymmetry,10000.0,,,,,,
+lpo,4,22,Ridge-RSM,base + shift,10000.0,,,,,0.25,
+lpo,4,22,KRR-RBF,base,3.0,,,,,,0.15
+lpo,4,22,KRR-RBF,C-TDWR (full),3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,4,22,KRR-RBF,weights only,3.0,,,,,,0.15
+lpo,4,22,KRR-RBF,asymmetry only,3.0,,,,,,0.15
+lpo,4,22,KRR-RBF,crossing only,3.0,1.0,20.0,1.0,4.0,,0.15
+lpo,4,22,KRR-RBF,weights+asymmetry,3.0,,,,,,0.15
+lpo,4,22,KRR-RBF,base + shift,3.0,,,,,0.0,0.15
+lpo,4,23,Ridge-RSM,base,1000.0,,,,,,
+lpo,4,23,Ridge-RSM,C-TDWR (full),1000.0,1.0,1.0,1.0,3.0,,
+lpo,4,23,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,4,23,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,4,23,Ridge-RSM,crossing only,1000.0,1.0,1.0,1.0,3.0,,
+lpo,4,23,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,4,23,Ridge-RSM,base + shift,1000.0,,,,,0.25,
+lpo,4,23,KRR-RBF,base,0.3,,,,,,0.15
+lpo,4,23,KRR-RBF,C-TDWR (full),0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,4,23,KRR-RBF,weights only,0.3,1.0,0.0,2.0,0.0,,0.15
+lpo,4,23,KRR-RBF,asymmetry only,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,4,23,KRR-RBF,crossing only,0.3,1.0,20.0,1.0,4.0,,0.15
+lpo,4,23,KRR-RBF,weights+asymmetry,0.3,2.0,0.0,1.0,3.0,,0.15
+lpo,4,23,KRR-RBF,base + shift,0.3,,,,,0.25,0.15
+lpo,4,24,Ridge-RSM,base,1000.0,,,,,,
+lpo,4,24,Ridge-RSM,C-TDWR (full),1000.0,1.0,5.0,1.0,4.0,,
+lpo,4,24,Ridge-RSM,weights only,1000.0,,,,,,
+lpo,4,24,Ridge-RSM,asymmetry only,1000.0,,,,,,
+lpo,4,24,Ridge-RSM,crossing only,1000.0,1.0,5.0,1.0,4.0,,
+lpo,4,24,Ridge-RSM,weights+asymmetry,1000.0,,,,,,
+lpo,4,24,Ridge-RSM,base + shift,1000.0,,,,,0.5,
+lpo,4,24,KRR-RBF,base,3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,C-TDWR (full),3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,weights only,3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,asymmetry only,3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,crossing only,3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,weights+asymmetry,3.0,,,,,,0.15
+lpo,4,24,KRR-RBF,base + shift,3.0,,,,,0.0,0.15
+random,42,0,Ridge-RSM,base,0.1,,,,,,
+random,42,0,Ridge-RSM,C-TDWR (full),0.1,1.0,0.0,2.0,0.0,,
+random,42,0,Ridge-RSM,weights only,0.1,1.0,0.0,2.0,0.0,,
+random,42,0,Ridge-RSM,asymmetry only,0.1,,,,,,
+random,42,0,Ridge-RSM,crossing only,0.1,1.0,5.0,1.0,4.0,,
+random,42,0,Ridge-RSM,weights+asymmetry,0.1,1.0,0.0,2.0,0.0,,
+random,42,0,Ridge-RSM,base + shift,0.1,,,,,0.5,
+random,42,0,KRR-RBF,base,0.03,,,,,,0.15
+random,42,0,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,0,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,42,0,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,0,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,42,0,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,0,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,42,1,Ridge-RSM,base,0.1,,,,,,
+random,42,1,Ridge-RSM,C-TDWR (full),0.1,1.0,0.0,2.0,0.0,,
+random,42,1,Ridge-RSM,weights only,0.1,1.0,0.0,2.0,0.0,,
+random,42,1,Ridge-RSM,asymmetry only,0.1,,,,,,
+random,42,1,Ridge-RSM,crossing only,0.1,1.0,20.0,1.0,4.0,,
+random,42,1,Ridge-RSM,weights+asymmetry,0.1,1.0,0.0,2.0,0.0,,
+random,42,1,Ridge-RSM,base + shift,0.1,,,,,0.5,
+random,42,1,KRR-RBF,base,0.03,,,,,,0.15
+random,42,1,KRR-RBF,C-TDWR (full),0.03,20.0,20.0,1.0,4.0,,0.15
+random,42,1,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,42,1,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,4.0,,0.15
+random,42,1,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,42,1,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,4.0,,0.15
+random,42,1,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,42,2,Ridge-RSM,base,0.1,,,,,,
+random,42,2,Ridge-RSM,C-TDWR (full),0.1,1.0,5.0,1.0,3.0,,
+random,42,2,Ridge-RSM,weights only,0.1,,,,,,
+random,42,2,Ridge-RSM,asymmetry only,0.1,,,,,,
+random,42,2,Ridge-RSM,crossing only,0.1,1.0,5.0,1.0,3.0,,
+random,42,2,Ridge-RSM,weights+asymmetry,0.1,,,,,,
+random,42,2,Ridge-RSM,base + shift,0.1,,,,,0.5,
+random,42,2,KRR-RBF,base,0.03,,,,,,0.15
+random,42,2,KRR-RBF,C-TDWR (full),0.03,20.0,20.0,1.0,5.0,,0.15
+random,42,2,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,42,2,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,2,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,42,2,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,2,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,42,3,Ridge-RSM,base,1.0,,,,,,
+random,42,3,Ridge-RSM,C-TDWR (full),1.0,1.0,0.0,2.0,0.0,,
+random,42,3,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,42,3,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,42,3,Ridge-RSM,crossing only,1.0,1.0,20.0,1.0,4.0,,
+random,42,3,Ridge-RSM,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,
+random,42,3,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,42,3,KRR-RBF,base,0.03,,,,,,0.4
+random,42,3,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,2.0,4.0,,0.4
+random,42,3,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.4
+random,42,3,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,4.0,,0.4
+random,42,3,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.4
+random,42,3,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,2.0,4.0,,0.4
+random,42,3,KRR-RBF,base + shift,0.03,,,,,0.75,0.4
+random,42,4,Ridge-RSM,base,1.0,,,,,,
+random,42,4,Ridge-RSM,C-TDWR (full),1.0,2.0,1.0,1.0,3.0,,
+random,42,4,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,42,4,Ridge-RSM,asymmetry only,1.0,2.0,0.0,1.0,3.0,,
+random,42,4,Ridge-RSM,crossing only,1.0,1.0,20.0,1.0,4.0,,
+random,42,4,Ridge-RSM,weights+asymmetry,1.0,2.0,0.0,1.0,3.0,,
+random,42,4,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,42,4,KRR-RBF,base,0.03,,,,,,0.15
+random,42,4,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,4,KRR-RBF,weights only,0.03,,,,,,0.15
+random,42,4,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,4,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,42,4,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.15
+random,42,4,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,123,5,Ridge-RSM,base,10.0,,,,,,
+random,123,5,Ridge-RSM,C-TDWR (full),10.0,1.0,20.0,1.0,4.0,,
+random,123,5,Ridge-RSM,weights only,10.0,,,,,,
+random,123,5,Ridge-RSM,asymmetry only,10.0,,,,,,
+random,123,5,Ridge-RSM,crossing only,10.0,1.0,20.0,1.0,4.0,,
+random,123,5,Ridge-RSM,weights+asymmetry,10.0,,,,,,
+random,123,5,Ridge-RSM,base + shift,10.0,,,,,0.5,
+random,123,5,KRR-RBF,base,0.03,,,,,,0.15
+random,123,5,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,4.0,5.0,,0.15
+random,123,5,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,123,5,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,5,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,123,5,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,4.0,5.0,,0.15
+random,123,5,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,123,6,Ridge-RSM,base,1.0,,,,,,
+random,123,6,Ridge-RSM,C-TDWR (full),1.0,2.0,0.0,1.0,4.0,,
+random,123,6,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,123,6,Ridge-RSM,asymmetry only,1.0,2.0,0.0,1.0,4.0,,
+random,123,6,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,4.0,,
+random,123,6,Ridge-RSM,weights+asymmetry,1.0,2.0,0.0,1.0,4.0,,
+random,123,6,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,123,6,KRR-RBF,base,0.03,,,,,,0.15
+random,123,6,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,6,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,123,6,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,6,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,3.0,,0.15
+random,123,6,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,6,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,123,7,Ridge-RSM,base,1.0,,,,,,
+random,123,7,Ridge-RSM,C-TDWR (full),1.0,1.0,5.0,1.0,3.0,,
+random,123,7,Ridge-RSM,weights only,1.0,,,,,,
+random,123,7,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,123,7,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,3.0,,
+random,123,7,Ridge-RSM,weights+asymmetry,1.0,,,,,,
+random,123,7,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,123,7,KRR-RBF,base,0.03,,,,,,0.15
+random,123,7,KRR-RBF,C-TDWR (full),0.03,20.0,20.0,1.0,5.0,,0.15
+random,123,7,KRR-RBF,weights only,0.03,1.0,0.0,2.0,0.0,,0.15
+random,123,7,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,7,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,123,7,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,7,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,123,8,Ridge-RSM,base,1.0,,,,,,
+random,123,8,Ridge-RSM,C-TDWR (full),1.0,1.0,0.0,2.0,0.0,,
+random,123,8,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,123,8,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,123,8,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,3.0,,
+random,123,8,Ridge-RSM,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,
+random,123,8,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,123,8,KRR-RBF,base,0.03,,,,,,0.15
+random,123,8,KRR-RBF,C-TDWR (full),0.03,5.0,20.0,1.0,4.0,,0.15
+random,123,8,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,123,8,KRR-RBF,asymmetry only,0.03,5.0,0.0,1.0,4.0,,0.15
+random,123,8,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,123,8,KRR-RBF,weights+asymmetry,0.03,5.0,0.0,1.0,4.0,,0.15
+random,123,8,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,123,9,Ridge-RSM,base,0.1,,,,,,
+random,123,9,Ridge-RSM,C-TDWR (full),0.1,1.0,1.0,2.0,2.0,,
+random,123,9,Ridge-RSM,weights only,0.1,1.0,0.0,2.0,0.0,,
+random,123,9,Ridge-RSM,asymmetry only,0.1,,,,,,
+random,123,9,Ridge-RSM,crossing only,0.1,1.0,5.0,1.0,3.0,,
+random,123,9,Ridge-RSM,weights+asymmetry,0.1,1.0,0.0,2.0,0.0,,
+random,123,9,Ridge-RSM,base + shift,0.1,,,,,0.75,
+random,123,9,KRR-RBF,base,0.03,,,,,,0.15
+random,123,9,KRR-RBF,C-TDWR (full),0.03,20.0,20.0,4.0,5.0,,0.15
+random,123,9,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,123,9,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,123,9,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.15
+random,123,9,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,4.0,5.0,,0.15
+random,123,9,KRR-RBF,base + shift,0.03,,,,,0.5,0.15
+random,2026,10,Ridge-RSM,base,1.0,,,,,,
+random,2026,10,Ridge-RSM,C-TDWR (full),1.0,2.0,0.0,1.0,3.0,,
+random,2026,10,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,2026,10,Ridge-RSM,asymmetry only,1.0,2.0,0.0,1.0,3.0,,
+random,2026,10,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,3.0,,
+random,2026,10,Ridge-RSM,weights+asymmetry,1.0,2.0,0.0,1.0,3.0,,
+random,2026,10,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,2026,10,KRR-RBF,base,0.03,,,,,,0.15
+random,2026,10,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,4.0,5.0,,0.15
+random,2026,10,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,2026,10,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,2026,10,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,3.0,,0.15
+random,2026,10,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,4.0,5.0,,0.15
+random,2026,10,KRR-RBF,base + shift,0.03,,,,,0.5,0.15
+random,2026,11,Ridge-RSM,base,1.0,,,,,,
+random,2026,11,Ridge-RSM,C-TDWR (full),1.0,1.0,20.0,1.0,5.0,,
+random,2026,11,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,2026,11,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,2026,11,Ridge-RSM,crossing only,1.0,1.0,20.0,1.0,5.0,,
+random,2026,11,Ridge-RSM,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,
+random,2026,11,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,2026,11,KRR-RBF,base,0.03,,,,,,0.4
+random,2026,11,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,1.0,5.0,,0.4
+random,2026,11,KRR-RBF,weights only,0.03,,,,,,0.4
+random,2026,11,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.4
+random,2026,11,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,2.0,,0.4
+random,2026,11,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,1.0,5.0,,0.4
+random,2026,11,KRR-RBF,base + shift,0.03,,,,,0.75,0.4
+random,2026,12,Ridge-RSM,base,1.0,,,,,,
+random,2026,12,Ridge-RSM,C-TDWR (full),1.0,1.0,5.0,1.0,4.0,,
+random,2026,12,Ridge-RSM,weights only,1.0,,,,,,
+random,2026,12,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,2026,12,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,4.0,,
+random,2026,12,Ridge-RSM,weights+asymmetry,1.0,,,,,,
+random,2026,12,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,2026,12,KRR-RBF,base,0.03,,,,,,0.15
+random,2026,12,KRR-RBF,C-TDWR (full),0.03,20.0,20.0,4.0,4.0,,0.15
+random,2026,12,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.15
+random,2026,12,KRR-RBF,asymmetry only,0.03,20.0,0.0,1.0,5.0,,0.15
+random,2026,12,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,3.0,,0.15
+random,2026,12,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,4.0,4.0,,0.15
+random,2026,12,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,2026,13,Ridge-RSM,base,1.0,,,,,,
+random,2026,13,Ridge-RSM,C-TDWR (full),1.0,1.0,0.0,2.0,0.0,,
+random,2026,13,Ridge-RSM,weights only,1.0,1.0,0.0,2.0,0.0,,
+random,2026,13,Ridge-RSM,asymmetry only,1.0,,,,,,
+random,2026,13,Ridge-RSM,crossing only,1.0,1.0,5.0,1.0,4.0,,
+random,2026,13,Ridge-RSM,weights+asymmetry,1.0,1.0,0.0,2.0,0.0,,
+random,2026,13,Ridge-RSM,base + shift,1.0,,,,,0.5,
+random,2026,13,KRR-RBF,base,0.03,,,,,,0.15
+random,2026,13,KRR-RBF,C-TDWR (full),0.03,10.0,0.0,1.0,5.0,,0.15
+random,2026,13,KRR-RBF,weights only,0.03,1.0,0.0,2.0,0.0,,0.15
+random,2026,13,KRR-RBF,asymmetry only,0.03,10.0,0.0,1.0,5.0,,0.15
+random,2026,13,KRR-RBF,crossing only,0.03,1.0,20.0,1.0,3.0,,0.15
+random,2026,13,KRR-RBF,weights+asymmetry,0.03,10.0,0.0,1.0,5.0,,0.15
+random,2026,13,KRR-RBF,base + shift,0.03,,,,,0.75,0.15
+random,2026,14,Ridge-RSM,base,0.1,,,,,,
+random,2026,14,Ridge-RSM,C-TDWR (full),0.1,1.0,20.0,1.0,4.0,,
+random,2026,14,Ridge-RSM,weights only,0.1,1.0,0.0,2.0,0.0,,
+random,2026,14,Ridge-RSM,asymmetry only,0.1,,,,,,
+random,2026,14,Ridge-RSM,crossing only,0.1,1.0,20.0,1.0,4.0,,
+random,2026,14,Ridge-RSM,weights+asymmetry,0.1,1.0,0.0,2.0,0.0,,
+random,2026,14,Ridge-RSM,base + shift,0.1,,,,,0.5,
+random,2026,14,KRR-RBF,base,0.03,,,,,,0.4
+random,2026,14,KRR-RBF,C-TDWR (full),0.03,20.0,0.0,2.0,4.0,,0.4
+random,2026,14,KRR-RBF,weights only,0.03,1.0,0.0,4.0,0.0,,0.4
+random,2026,14,KRR-RBF,asymmetry only,0.03,10.0,0.0,1.0,4.0,,0.4
+random,2026,14,KRR-RBF,crossing only,0.03,1.0,5.0,1.0,2.0,,0.4
+random,2026,14,KRR-RBF,weights+asymmetry,0.03,20.0,0.0,2.0,4.0,,0.4
+random,2026,14,KRR-RBF,base + shift,0.03,,,,,0.75,0.4

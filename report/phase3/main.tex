@@ -1,0 +1,189 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage{ut-ml-paper}
+\title{When Does an Asymmetric Loss Help?\\Risk-Aware Density Regression for Laser Powder Bed Fusion}
+\author{Fatemeh Asghari (810704001) \quad Mohammad Mahdi Mirzaei (159405018)\\
+Abolfazl Nateghi (810105238) \quad Amirali Ghassa (810705007)\\[4pt]
+\projectmeta{University of Tehran --- Machine Learning, Fall 2026; Graduate}{Faezeh Mozaffari}{https://github.com/your-team/lpbf-risk-aware-regression}{phase3-v1.0}}
+\date{}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\begin{document}
+\maketitle
+\begin{abstract}
+Accepting a porous laser powder bed fusion (LPBF) part is more costly than rejecting a sound one, yet standard regression treats both errors alike. We propose C-TDWR, a kernel ridge regression with a bounded one-sided sample weight, an asymmetric penalty on over-estimated defects, and a threshold-crossing term. The objective is convex and is solved by reweighted closed-form steps. We evaluate it on 1,543 records from 85 papers. On random rows, C-TDWR lowers the false acceptance rate (FAR) from 0.151 to 0.114 while RMSE rises by 9\%. On unseen papers the FAR falls only from 0.562 to 0.520, and a simple shift of the acceptance threshold does equally well in both settings. On a held-out test set of 17 papers, opened once, C-TDWR does not reduce FAR (0.85 for both models). The cause is a laboratory-specific offset that no loss can infer from process inputs. Adding five measured builds from the new laboratory lowers the FAR of the same model from 0.94 to about 0.15 on the test papers with enough rows. We conclude that the asymmetric loss is a way to choose an operating point, and that a few calibration builds matter more than the loss when a model moves to a new laboratory.
+\end{abstract}
+
+\section{Introduction}
+LPBF builds metal parts layer by layer from powder. Relative density (RD) is a basic quality measure, and regression models that predict it from process settings can save experiments. In use, the prediction supports a decision: a part is accepted when the predicted RD $\hat y$ is at least $\tau=95\%$. The two errors of this decision differ in cost. Accepting a porous part can lead to failure in service, while rejecting a sound part wastes material and machine time.
+
+Two properties of published data work against the safe decision. Defective parts are rare (21\% of our rows), and squared error weighs an over-estimate and an under-estimate equally. Our Phase~2 baselines showed the expected effect: parts with RD below 90\% were over-estimated by 2.1 points on average on random rows and by 11.3 points on unseen papers (Figure~\ref{fig:pred}).
+
+\textbf{Research question.} Does a one-sided, bounded, asymmetric loss reduce false acceptance by more than a plain shift of the threshold does, and does the effect hold for papers that the model has not seen?
+
+\textbf{Contributions.} (i) C-TDWR, a convex loss that combines rarity, severity, asymmetry and threshold crossing for defective samples only, with closed-form iterations for ridge and kernel ridge. (ii) A controlled comparison with a threshold shift tuned by the same rule, and an argument for when the two must coincide. (iii) An evaluation by source paper, with twin papers linked and a test set opened once. (iv) Evidence that a few calibration builds from the new laboratory remove most of the remaining error.
+
+\section{Related Work}
+\textbf{Imbalanced regression.} DenseWeight \citep{steininger2021} gives each sample the weight $\max(1-\alpha p'(y),\epsilon)$, where $p'$ is the normalised target density. It was tested with neural networks on synthetic data, 20 benchmark sets and precipitation. The weight is symmetric: in our data it also favours the least common sound parts, and it ignores the direction of the error. We keep its density estimate and restrict the weight to defects.
+
+\textbf{Asymmetric losses.} \citet{newey1987} introduced asymmetric least squares, whose solutions are now called expectiles. Our loss with $\gamma=0$ and unit weights is this loss applied to defective samples only. \citet{bansal2008} and \citet{zhao2011} take the opposite route: they keep the regression model and tune its output afterwards for an asymmetric cost. \citet{hernandez2013} shows that such shifts trace an ROC curve for regression. This post-hoc approach is the closest simple competitor, so it is our main control.
+
+\textbf{Density prediction in LPBF.} \citet{barrionuevo2025} collected the data we use. \citet{mullo2025} report test $R^2$ above 0.83 and 0.86 with boosting for two alloys, \citet{zhu2026} combine data augmentation with SVR, forests and neural networks for IN718, and \citet{yan2026} obtain a test $R^2$ of 0.833 with a physical model plus residual learning. \citet{madathil2026} test transfer between shielding gases for one alloy family, and \citet{monu2026} benchmark methods on data from two systems. None of these studies uses an asymmetric acceptance cost.
+
+\textbf{Validation.} \citet{meredig2018} show that conventional metrics overestimate performance in materials discovery and propose leaving out whole clusters. \citet{wong2023} document reporting bias in metal additive manufacturing data. Both points motivate our split by paper.
+
+\textbf{Gap.} In the work we reviewed, nobody combines an asymmetric acceptance cost in the LPBF regression loss, a comparison with a threshold shift, and a test on unseen papers.
+
+\section{Problem Formulation and Data}
+\subsection{Task and metrics}
+The input $x$ holds laser power, scan speed, hatch, layer thickness, spot size, powder D50, a geometric factor, alloy, density measurement method, atmosphere and specimen geometry. The target $y$ is RD in percent. Let $\mathcal D=\{i:y_i<\tau\}$ be the defective parts and $\mathcal H$ the sound ones. We use
+\begin{align*}
+\mathrm{FAR}&=\tfrac{1}{|\mathcal D|}\textstyle\sum_{\mathcal D}\ind{\hat y_i\ge\tau},\quad
+\mathrm{TAR}=\tfrac{1}{|\mathcal H|}\textstyle\sum_{\mathcal H}\ind{\hat y_i\ge\tau},\\
+\mathrm{TOE}&=\sqrt{\tfrac{1}{|\mathcal D|}\textstyle\sum_{\mathcal D}\max(0,\hat y_i-y_i)^2}.
+\end{align*}
+FAR is the primary metric (lower is better). TAR (higher is better) and global RMSE are guardrails, because rejecting everything gives $\mathrm{FAR}=0$. Over-estimation is not the same as false acceptance: predicting 94\% for a part at 89\% is an over-estimate, but the part is still rejected. TOE measures the size of over-estimation; FAR measures the wrong decision.
+
+\subsection{Data and split}
+The source file \citep{barrionuevo2025} has 1,579 rows from 85 papers and six alloys, with no missing values. We removed 36 rows with identical alloy, power, speed, hatch, layer and RD; 24 of them were repeated across two papers. Three pairs of papers share records or a complete design, and we treat each pair as one group. The final data have 1,543 rows, of which 325 are defective.
+
+Papers explain 47\% of the variance in RD and alloys explain 4\%. Forty papers report no defective part, and five papers hold 45\% of all defects. The process response is not monotone (Figure~\ref{fig:process}): the defect rate is high at low and at high energy density.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.84\textwidth]{figures/eda_process.pdf}
+\caption{Process map and defect rate by volumetric energy density, $P/(v\,h\,t)$, for all 1,543 records.}
+\label{fig:process}
+\end{figure*}
+
+We split by paper with a stratified grouped split (seed 42). Development holds 1,227 rows from 68 papers (245 defective) and the test set 316 rows from 17 papers (80 defective). One paper supplies 52 of the 80 defective test rows. We knew this before testing and therefore fixed paper-level intervals and a paper-averaged FAR in the analysis plan.
+
+\textbf{Disclosure.} Exploratory analysis and models in Phase~1 used all rows, before the split existed. No result here comes from those models, and no test row entered training, tuning or selection after the split was fixed. One six-row test paper was moved to development before testing because its twin was already there.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.8\textwidth]{figures/p2_pred.pdf}
+\caption{Baseline limitation: out-of-fold predictions of unmodified kernel ridge on development rows. On unseen papers most low-density parts are predicted near 95\%, and 135 of 245 defects are accepted (37 on random rows).}
+\label{fig:pred}
+\end{figure*}
+
+\section{Proposed Method}
+\subsection{Objective}
+Let $r_i=f(x_i)-y_i$ and $D_i=\ind{y_i<\tau}$. C-TDWR (clipped, tail-directed weighted regression) minimises
+\begin{align}
+J(f)=&\sum_i w_i\bigl[1+(\alpha-1)D_i\ind{r_i>0}\bigr]r_i^2 \nonumber\\
+&+\gamma\sum_i D_i\max(0,f(x_i)-\tau)^2+\lambda\|f\|^2. \label{eq:obj}
+\end{align}
+The factor $\alpha\ge1$ penalises the size of over-estimation on defects and so targets TOE. The term with $\gamma\ge0$ acts only on defects predicted above $\tau$ and so targets FAR. The function $f$ is linear, or $f(x)=\sum_j a_jk(x_j,x)+b$ with an RBF kernel. With $\alpha=w_i=1$ and $\gamma=0$ we recover ridge and kernel ridge, our unmodified baselines.
+
+\subsection{Weights}
+\begin{align}
+w_i&=1+(w_{\max}-1)D_i\bigl[\rho\,(1-p'(y_i))+(1-\rho)s_i\bigr],\\
+s_i&=\min\{1,\max\{0,(\tau-y_i)/(\tau-\tau_c)\}\},\quad \tau_c=90. \nonumber
+\end{align}
+Here $p'$ is a Gaussian kernel density of the training targets, scaled to $[0,1]$, $s_i$ is severity, and $\rho=0.5$. Both terms lie in $[0,1]$, so $1\le w_i\le w_{\max}$ holds without clipping. An earlier draft multiplied inverse density by severity and clipped the product to $[0.5,2]$. That version gave every part below 92\% the same weight and gave parts between 94\% and 95\% an average weight of 0.80, less than a sound part.
+
+\subsection{Optimisation}
+Each term of $J$ is convex and continuously differentiable, so for $\lambda>0$ the minimiser is unique. The effective weights depend on the sign of the error, hence there is no one-step solution. For fixed active sets, completing the square turns \eqref{eq:obj} into weighted ridge with
+\begin{equation}
+c_i=w_ia_i+\gamma B_i,\qquad z_i=\frac{w_ia_iy_i+\gamma B_i\tau}{c_i},
+\end{equation}
+where $a_i=\alpha$ if $D_i=1$ and $r_i>0$, otherwise $a_i=1$, and $B_i=D_i\ind{f(x_i)>\tau}$. The algorithm is:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Solve with $c_i=w_i$, $z_i=y_i$.
+\item Compute $a_i,B_i$ from the current predictions, then $c_i,z_i$.
+\item Solve the weighted problem in closed form. In the kernel case, solve $(K+\lambda C^{-1})a+b\mathbf 1=z$ and $\mathbf 1^\top a=0$ with $C=\mathrm{diag}(c)$.
+\item Halve the step until $J$ does not increase; stop when the decrease is below $10^{-8}J$.
+\end{enumerate}
+This is a Newton-type method for a piecewise quadratic function. In a control run with $\alpha=\gamma=20$ on the linear model, $J$ agreed with L-BFGS to more than ten significant digits after five steps. A kernel fit on 1,227 rows took 0.16\,s, against 0.02\,s for one unmodified fit. The cost is $O(n^3)$ per step, and Figure~\ref{fig:conv} shows that a few steps suffice.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.86\columnwidth]{figures/p3_convergence.pdf}
+\caption{Relative gap to the optimum on the development rows (kernel model, $w_{\max}=2$). Values are floored at $10^{-12}$.}
+\label{fig:conv}
+\end{figure}
+
+\subsection{When the loss equals a shift}\label{sec:theory}
+Suppose the conditional law of $y$ given $x$ depends on $x$ only through a scalar $m(x)$, for example $y=m(x)+\varepsilon$ with noise independent of $x$. Without regularisation, the minimiser of the expected loss at $x$ depends only on that law, so $f^*(x)=h(m(x))$ for some function $h$. If $h$ is increasing, $f^*$ ranks parts exactly as $m$ does, and every point it reaches on the FAR--TAR plane is also reached by shifting the threshold on $m$. The loss can improve the ranking only when defects differ from sound parts in more than their conditional mean, for example in local spread, or through finite-sample and regularisation effects. This is why a shift is a necessary control.
+
+\subsection{Selection and inference}
+The base parameters ($\lambda$ and kernel width) are tuned with the unmodified loss. Then $(\alpha,\gamma,w_{\max})$ is chosen from 60 settings by inner validation: minimise FAR subject to $\mathrm{RMSE}\le1.10\,\mathrm{RMSE}_{\text{base}}$ and $\mathrm{TAR}\ge\mathrm{TAR}_{\text{base}}-0.05$, with ties broken by TOE. If no setting improves on the base, the base is kept. The shift control picks $\delta$ in $f-\delta$ with the same rule. A new part is accepted when $f(x)\ge\tau$.
+
+\subsection{Calibration to a new laboratory}
+Because papers differ in level, we also add a random intercept for each paper by using the kernel $K+\rho_u\ind{\text{same paper}}$ (RI). For a new laboratory, $k$ of its own builds are measured and appended to the training rows, and the model is refitted. With $k=0$ the intercept of the new paper is zero. This extension uses extra labels, so its results are reported separately.
+
+\section{Experimental Setup}
+\textbf{Baselines.} Training mean; ridge on 13 raw features (Ridge-raw) and on a second-order response surface of log process variables (Ridge-RSM); DenseWeight-Ridge with the published weight; logistic regression for $y\ge\tau$; KNN; ExtraTrees; and unmodified kernel ridge (KRR). We used scikit-learn \citep{sklearn} for standard models and wrote C-TDWR, the weights, selection and calibration ourselves.
+
+\textbf{Protocol.} Development results use nested validation: five outer folds and three inner folds with the same grouping. \emph{Random rows} (three seeds) measures interpolation, and \emph{unseen papers} (five seeds) measures transfer. All transformations, densities and choices are fitted on training folds. Predictions are clipped to $[0,100]$. Metrics are computed on pooled out-of-fold predictions and averaged over seeds. Intervals are 95\% percentile intervals from 2,000 bootstrap samples of papers.
+
+\textbf{Test.} We selected all final settings on development data, stored them with a hash of the data, and evaluated the test set once. The planned primary contrast was the FAR of C-TDWR against unmodified KRR. The selected setting was $\alpha=2$, $\gamma=0$, $w_{\max}=1$. We also report $\alpha=5$, $w_{\max}=2$, the value proposed in Phase~1.
+
+\textbf{Calibration.} We used papers with at least 13 rows (38 groups in development, 12 papers in the test set). Ten rows were reserved, the first $k$ of them were used for calibration, and the same remaining rows were scored for every $k$. We averaged over 5 draws per seed in development and 50 draws in the test.
+
+\section{Results and Analysis}
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\input{tables/dev.tex}
+\caption{Nested validation on 1,227 development rows (245 defective). Lower is better for RMSE, TOE and FAR; higher is better for TAR and AUC. The lower block uses the same KRR base throughout.}
+\label{tab:dev}
+\end{table*}
+
+\subsection{Development results}
+\textbf{Random rows.} Table~\ref{tab:dev} shows that unmodified KRR is the strongest baseline. C-TDWR lowers FAR by 0.037 (95\% interval 0.004 to 0.099) and TOE from 3.11 to 2.58, while RMSE rises by 9\% and TAR falls by 0.027. The relative FAR reduction of 24\% and the RMSE increase meet the success criterion of our proposal.
+
+\textbf{Unseen papers.} Every model loses most of its accuracy; the best $R^2$ is 0.04 (ExtraTrees). C-TDWR lowers FAR by 0.042 (0.023 to 0.061), a relative reduction of 7\%, and TAR by 0.041. This does not meet the 15\% criterion.
+
+\textbf{Against the shift.} The difference in FAR between C-TDWR and the shift is 0.003 ($-0.051$ to 0.038) on random rows and 0.016 ($-0.011$ to 0.046) on unseen papers. Neither is distinguishable from zero. A Wilcoxon signed-rank test on per-paper TOE separates C-TDWR from the unmodified model ($p<0.001$ in both settings) but not from the shift ($p=0.53$ and $p=0.46$). Figure~\ref{fig:trade} shows the same over the full range of $\alpha$: on unseen papers, C-TDWR moves along the curve of the shifted baseline or slightly above it. On random rows strong asymmetry falls somewhat below the curve, which suggests a small ranking gain within known laboratories. The AUC is unchanged (0.952).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{figures/p3_tradeoff.pdf}
+\caption{Operating points on development rows, $\gamma=0$. Lower and further right is better. The orange curve needs no change to the loss.}
+\label{fig:trade}
+\end{figure*}
+
+\subsection{Ablation and sensitivity}
+Figure~\ref{fig:abl} isolates each component. On random rows, asymmetry accounts for nearly all of the change, weights alone give a small TOE gain, and the crossing term has no visible effect. On unseen papers each component has a small effect of similar size. The mix $\rho$ and the bandwidth hardly matter: over $\rho\in[0,1]$ and half to double the bandwidth, FAR at $\alpha=5$, $w_{\max}=2$ varies by less than 0.02 in both settings. A simpler loss with asymmetry only would therefore be a reasonable choice.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{figures/p3_ablation.pdf}
+\caption{Change relative to unmodified KRR for each component, with 95\% paper-bootstrap intervals.}
+\label{fig:abl}
+\end{figure*}
+
+\subsection{Held-out test}
+\begin{table*}[t]
+\centering\small
+\input{tables/test.tex}
+\caption{Held-out test set: 316 rows, 17 papers, 80 defective. Macro FAR averages over papers with defects. RI is the paper random intercept, here without calibration builds.}
+\label{tab:test}
+\end{table*}
+
+The hypothesis is not supported on the test set (Table~\ref{tab:test}). C-TDWR and unmodified KRR have the same FAR (0.85), and C-TDWR has a lower TAR by 0.042 (0.011 to 0.078). No model is useful without calibration: no RMSE in Table~\ref{tab:test} is clearly below that of the mean predictor. Without the paper that supplies most defects, FAR is 0.57 for KRR and for C-TDWR, so the conclusion does not depend on that paper.
+
+\subsection{Failure case: same settings, different laboratories}
+The dominant test paper studies 316L with settings that also occur elsewhere. At 150\,W, 700\,mm/s, 80\,\textmu m hatch and 30\,\textmu m layer, it reports RD between 79.4\% and 90.4\% in four rows. Another paper reports 99.6\% for the same setting and a third 95.2--95.5\%. The recorded inputs cannot explain these differences, so no loss on these inputs can predict which laboratory will be low. KRR accepts all 52 defects of this paper.
+
+\subsection{Calibration builds}
+\begin{figure*}[t]
+\centering\includegraphics[width=.86\textwidth]{figures/p3_kshot.pdf}
+\caption{Effect of $k$ measured builds from the new laboratory. The same rows are scored for every $k$.}
+\label{fig:kshot}
+\end{figure*}
+\begin{table*}[t]
+\centering\small
+\input{tables/kshot.tex}
+\caption{Calibration with $k=0$ and $k=5$ builds; ``macro'' is the paper-averaged FAR. ``Paper mean only'' ignores the process inputs.}
+\label{tab:kshot}
+\end{table*}
+Five builds change the picture (Figure~\ref{fig:kshot}, Table~\ref{tab:kshot}). In development, the FAR of KRR falls from 0.58 to 0.32 and its TAR rises from 0.73 to 0.90. On the test papers FAR falls from 0.94 to 0.15.
+
+The controls qualify this result. On the test papers, a shrunken mean of the five builds alone reaches FAR 0.17, because one uniformly low paper dominates; its macro FAR is still 0.81, against 0.70 for KRR. In development the mean alone reaches only 0.51, so there the process model contributes clearly. The random intercept adds little beyond appending the calibration rows. After calibration, $\alpha=5$ gives the lowest FAR (0.17 in development, 0.08 in the test) at a lower TAR (0.83 and 0.89), which is again a different operating point: AUC is 0.90 with and without it in development, and 0.96 in the test.
+
+\section{Limitations and Conclusion}
+\textbf{Limitations.} The number of independent papers is small, and test intervals are wide. The test set has no defective AlSi10Mg row and one dominant paper. Calibration was evaluated only on papers with at least 13 rows, and the calibration rows were drawn at random from a paper's own design. RD was measured by several methods. Each paper studies one alloy, so alloy and laboratory effects are confounded. The defect rate in published data is not a production rate. The calibration extension goes beyond the approved proposal, uses additional labels and needs the mentor's agreement as part of the scope.
+
+\textbf{Conclusion.} The asymmetric loss does what it was designed to do inside known laboratories: fewer false acceptances at a modest cost in RMSE. It offers no measurable advantage over tuning the threshold, and it does not solve transfer to a new laboratory. For practice, our results favour a kernel ridge model, about five measured builds from the target machine, and a threshold (or $\alpha$) chosen from the cost of a false acceptance. Future work should record variables that differ between laboratories, such as scan strategy and powder condition, and test calibration prospectively.
+
+\section*{Team Contributions}
+\textbf{To be completed by the team before submission} with the work each member actually did: F.~Asghari [\ldots]; M.~M.~Mirzaei [\ldots]; A.~Nateghi [\ldots]; A.~Ghassa [\ldots].
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

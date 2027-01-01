@@ -1,0 +1,9 @@
+{
+ "raw_rows": 1579,
+ "raw_papers": 85,
+ "removed": 36,
+ "cross_paper": 24,
+ "within_paper": 12,
+ "clean_rows": 1543,
+ "moved_to_dev": 6
+}

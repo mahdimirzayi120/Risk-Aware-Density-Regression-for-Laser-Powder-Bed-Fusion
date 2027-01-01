@@ -1,0 +1,13 @@
+split,material,0,1
+dev,18Ni300,225,23
+dev,316L,208,46
+dev,AlSi10Mg,192,97
+dev,CuCrZr,67,18
+dev,IN718,189,15
+dev,Ti6Al4V,101,46
+test,18Ni300,40,1
+test,316L,34,63
+test,AlSi10Mg,63,0
+test,CuCrZr,45,7
+test,IN718,10,3
+test,Ti6Al4V,44,6

@@ -1,0 +1,10 @@
+__pycache__/
+*.aux
+*.log
+!results/run_dev.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+.venv/

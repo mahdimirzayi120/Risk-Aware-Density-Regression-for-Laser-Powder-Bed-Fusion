@@ -1,0 +1,129 @@
+{
+ "tau": 95.0,
+ "tau_critical": 90.0,
+ "split_seed": 42,
+ "split_folds": 5,
+ "split_test_fold": 1,
+ "twin_min_shared_settings": 5,
+ "lpo_folds": 5,
+ "lpo_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "random_folds": 5,
+ "random_seeds": [
+  42,
+  123,
+  2026
+ ],
+ "inner_folds": 3,
+ "inner_seed": 7,
+ "guardrail_rmse_ratio": 1.1,
+ "guardrail_tar_drop": 0.05,
+ "bootstrap_reps": 2000,
+ "bootstrap_seed": 2026,
+ "grid_lambda": [
+  0.1,
+  1.0,
+  10.0,
+  100.0,
+  1000.0,
+  10000.0
+ ],
+ "grid_krr_lambda": [
+  0.03,
+  0.1,
+  0.3,
+  1.0,
+  3.0
+ ],
+ "grid_krr_gamma": [
+  0.02,
+  0.05,
+  0.15,
+  0.4
+ ],
+ "grid_knn_k": [
+  3,
+  5,
+  7,
+  11,
+  15,
+  25,
+  50,
+  100
+ ],
+ "grid_logit_C": [
+  0.001,
+  0.01,
+  0.1,
+  1.0,
+  10.0
+ ],
+ "grid_et_leaf": [
+  1,
+  2,
+  5,
+  10
+ ],
+ "grid_dw_alpha": [
+  0.0,
+  0.5,
+  0.75,
+  0.9,
+  1.0
+ ],
+ "grid_alpha": [
+  1.0,
+  2.0,
+  5.0,
+  10.0,
+  20.0
+ ],
+ "grid_crossing": [
+  0.0,
+  1.0,
+  5.0,
+  20.0
+ ],
+ "grid_wmax": [
+  1.0,
+  2.0,
+  4.0
+ ],
+ "grid_shift": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.5,
+  3.0,
+  4.0
+ ],
+ "grid_rho": [
+  0.0,
+  0.3,
+  1.0,
+  3.0
+ ],
+ "kshot": [
+  0,
+  3,
+  5,
+  10
+ ],
+ "kshot_reserve": 10,
+ "kshot_min_eval": 3,
+ "kshot_draws_dev": 5,
+ "kshot_draws_test": 50,
+ "prespecified_alpha": 5.0,
+ "prespecified_wmax": 2.0
+}

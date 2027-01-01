@@ -1,0 +1,196 @@
+== 01_prepare_data
+{
+ "raw_rows": 1579,
+ "raw_papers": 85,
+ "removed": 36,
+ "cross_paper": 24,
+ "within_paper": 12,
+ "clean_rows": 1543,
+ "moved_to_dev": 6
+}
+                         paper_a                        paper_b    shared   n
+0     10.1007/s00170-021-08388-2  10.1016/j.jclepro.2022.133284   records  24
+1     10.1007/s00170-021-08388-2  10.1016/j.jclepro.2022.133284  settings  24
+2     10.1007/s00170-022-09453-0   10.1016/j.jmapro.2022.04.020  settings   6
+3  10.1016/j.matchar.2021.111648     10.1016/j.msea.2021.141740  settings   6
+       rows  papers  groups  defects  critical  median_rd
+split                                                    
+dev    1227      68      65      245       102  98.340000
+test    316      17      17       80        48  97.663077
+defect            0   1
+split material         
+dev   18Ni300   225  23
+      316L      208  46
+      AlSi10Mg  192  97
+      CuCrZr     67  18
+      IN718     189  15
+      Ti6Al4V   101  46
+test  18Ni300    40   1
+      316L       34  63
+      AlSi10Mg   63   0
+      CuCrZr     45   7
+      IN718      10   3
+      Ti6Al4V    44   6
+material  paper                          
+316L      10.1155/2020/8404052               52
+CuCrZr    10.1016/j.jallcom.2020.154350       6
+316L      10.1016/j.msea.2019.138455          5
+Ti6Al4V   10.1088/1757-899x/269/1/012026      5
+316L      10.1007/s40430-020-02491-3          4
+IN718     10.1007/s00339-023-06642-w          2
+316L      10.1007/s00170-020-05072-9          2
+18Ni300   10.1016/j.optlastec.2019.105725     1
+CuCrZr    10.3390/met12050701                 1
+IN718     10.1016/j.addma.2020.101425         1
+Ti6Al4V   10.1016/j.addma.2018.09.002         1
+dtype: int64
+== 02_phase2_baselines
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  46 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=-1)]: Done  61 out of  61 | elapsed:  3.2min finished
+== 03_phase3_dev
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  40 out of  40 | elapsed:  2.7min finished
+== 04_kshot_dev
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  25 out of  25 | elapsed:  7.8min finished
+== 05_draft_audit
+  features                              weighting   rmse  toe_rmse    far    tar    auc
+0      raw                        Ridge (uniform)  4.772     8.986  0.396  0.863  0.806
+1      raw  inverse density (draft 'DenseWeight')  9.710     5.202  0.176  0.392  0.703
+2      raw                 DenseWeight, alpha=0.5  4.910     8.186  0.282  0.709  0.800
+3      raw                 DenseWeight, alpha=0.9  5.585     6.957  0.180  0.504  0.776
+4      raw                 DenseWeight, alpha=1.0  6.225     6.459  0.147  0.427  0.750
+5      rsm                        Ridge (uniform)  3.633     5.882  0.290  0.881  0.873
+6      rsm  inverse density (draft 'DenseWeight')  5.497     3.763  0.180  0.663  0.835
+7      rsm                 DenseWeight, alpha=0.5  3.710     5.242  0.220  0.836  0.872
+8      rsm                 DenseWeight, alpha=0.9  4.053     4.545  0.171  0.734  0.863
+9      rsm                 DenseWeight, alpha=1.0  4.423     4.330  0.147  0.655  0.851
+band,n,draft,proposed_wmax2,denseweight_1,inverse_density
+"[0.0, 80.0)",22,2.0,1.997332973750369,3.2676937596321194,22.381053740956983
+"[80.0, 90.0)",80,2.0,1.977347049253303,3.136377550559841,4.39892767093273
+"[90.0, 92.0)",38,2.0,1.853947042751206,2.9768769584793495,1.7911059024709328
+"[92.0, 94.0)",60,1.5424234112778152,1.6155908524581781,2.780913523110443,1.1138471421503011
+"[94.0, 95.0)",45,0.8008757403563895,1.4340218928268373,2.521814713809029,0.7258018420196147
+"[95.0, 97.0)",146,1.0,1.0,1.8211165123961224,0.40290371640542705
+"[97.0, 99.0)",434,1.0,1.0,0.26353131539169006,0.18579134757293395
+"[99.0, 100.01)",402,1.0,1.0,0.32459485975928015,0.1882867683300651
+
+== 06_composition
+rank of centred composition+descriptor matrix: 5 of (6, 31)
+                                         rmse  toe_rmse    far    tar    auc
+scheme base      alloy_code                                                 
+loao   KRR-RBF   composition            7.970     8.329  0.008  0.076  0.437
+                 descriptors            6.328     9.229  0.392  0.615  0.637
+                 none                   5.410     9.700  0.571  0.754  0.590
+                 one-hot                6.274     9.425  0.494  0.711  0.596
+       Ridge-RSM composition            6.836    12.146  0.951  0.955  0.545
+                 descriptors x process  5.344    11.272  0.996  0.989  0.605
+                 none                   6.861    11.327  0.906  0.945  0.498
+                 one-hot                6.781    11.303  0.902  0.939  0.500
+                 one-hot x process      6.470    11.316  0.906  0.939  0.490
+lpo    KRR-RBF   composition            5.526     9.270  0.517  0.733  0.673
+                 descriptors            5.564     9.277  0.530  0.736  0.663
+                 none                   5.830     9.284  0.580  0.741  0.630
+                 one-hot                5.628     9.266  0.584  0.747  0.654
+       Ridge-RSM composition            6.804    10.833  0.879  0.889  0.549
+                 descriptors x process  5.516    11.047  0.926  0.938  0.506
+                 none                   6.594    10.777  0.850  0.879  0.542
+                 one-hot                6.736    10.772  0.850  0.877  0.543
+                 one-hot x process      5.535    10.812  0.869  0.875  0.524
+random KRR-RBF   composition            2.318     3.655  0.161  0.940  0.939
+                 descriptors            2.320     3.647  0.166  0.940  0.938
+                 none                   2.432     3.903  0.169  0.939  0.934
+                 one-hot                2.347     3.719  0.165  0.941  0.939
+       Ridge-RSM composition            3.588     5.905  0.293  0.878  0.869
+                 descriptors x process  3.304     5.238  0.233  0.901  0.907
+                 none                   3.591     5.907  0.291  0.877  0.870
+                 one-hot                3.592     5.901  0.290  0.878  0.870
+                 one-hot x process      3.313     5.264  0.227  0.899  0.906
+== 07_sensitivity
+                       rmse  toe_rmse    far    tar  far_at_tar85
+scheme mix  bw_scale                                             
+lpo    0.00 1.0       6.231     8.160  0.314  0.559         0.783
+       0.25 1.0       6.233     8.152  0.313  0.557         0.782
+       0.50 0.5       6.237     8.142  0.312  0.555         0.778
+            1.0       6.236     8.145  0.312  0.555         0.778
+            2.0       6.233     8.151  0.313  0.557         0.781
+       0.75 1.0       6.238     8.138  0.312  0.554         0.778
+       1.00 1.0       6.241     8.131  0.309  0.553         0.776
+random 0.00 1.0       2.008     2.627  0.121  0.934         0.061
+       0.25 1.0       2.005     2.626  0.121  0.933         0.061
+       0.50 0.5       2.002     2.626  0.121  0.933         0.061
+            1.0       2.002     2.626  0.121  0.933         0.061
+            2.0       2.005     2.626  0.122  0.933         0.061
+       0.75 1.0       2.000     2.626  0.121  0.933         0.061
+       1.00 1.0       1.999     2.626  0.116  0.933         0.061
+== 08_lock
+{
+ "baselines": {
+  "Mean": {},
+  "OLS-raw": {
+   "lam": 1e-06
+  },
+  "Ridge-raw": {
+   "lam": 10000.0
+  },
+  "Ridge-RSM": {
+   "lam": 10000.0
+  },
+  "KNN": {
+   "k": 100
+  },
+  "KRR-RBF": {
+   "lam": 0.3,
+   "g": 0.15
+  },
+  "ExtraTrees": {
+   "leaf": 1
+  },
+  "Logistic-RSM": {
+   "C": 0.001
+  },
+  "DenseWeight-Ridge": {
+   "lam": 10000.0,
+   "dw": 0.5
+  }
+ },
+ "C-TDWR": {
+  "alpha": 2.0,
+  "gamma": 0.0,
+  "wmax": 1.0
+ },
+ "shift": 0.25,
+ "RI": {
+  "hp": {
+   "lam": 1.0,
+   "g": 0.15,
+   "rho": 1.0
+  },
+  "loss": {
+   "alpha": 1.0,
+   "gamma": 0.0,
+   "wmax": 2.0
+  },
+  "shift": 0.5,
+  "loss_prespecified": {
+   "alpha": 5.0,
+   "gamma": 0.0,
+   "wmax": 2.0
+  }
+ },
+ "analysis_plan": {
+  "primary": "FAR at tau=95 without extra threshold, C-TDWR vs unmodified KRR, zero-shot, all test rows; read with TAR and RMSE",
+  "secondary": [
+   "C-TDWR vs KRR+shift",
+   "TOE-RMSE",
+   "far_macro (mean over papers), because one paper holds 52 of 80 test defects",
+   "k-shot, k in 0,3,5,10"
+  ],
+  "uncertainty": "paper-cluster bootstrap, 95% percentile interval",
+  "test_openings_allowed": 1
+ },
+ "data_sha256": "554e59fca4b117bc8a1b2ce4476c6911eba0a43bdb64e87be287c33cf5ea56e2"
+}
+== 10_summarise
+tables written

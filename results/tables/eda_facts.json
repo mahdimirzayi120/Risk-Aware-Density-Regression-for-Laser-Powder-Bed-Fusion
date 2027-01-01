@@ -1,0 +1,25 @@
+{
+ "skew": -3.8431441705187748,
+ "median": 98.22709395203724,
+ "mean": 96.26407851784548,
+ "papers": 85,
+ "papers_without_defect": 40,
+ "top5_share": 0.4492307692307692,
+ "top10_share": 0.6676923076923077,
+ "between_paper_variance_share": 0.46584621571872165,
+ "between_alloy_variance_share": 0.04160414631328875,
+ "spearman_ved_rd": 0.03862803389157348,
+ "ved55_75": {
+  "n": 401,
+  "lo": 68.65,
+  "hi": 100.0,
+  "defect": 0.16957605985037408
+ },
+ "max_abs_corr_rd": 0.3074522755841089,
+ "settings": 1317,
+ "replicated_settings": 158,
+ "replicated_rows": 384,
+ "straddle": 11,
+ "pooled_sd": 3.573816564249823,
+ "median_range": 0.6099999999999994
+}

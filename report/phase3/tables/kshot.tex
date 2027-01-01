@@ -1,0 +1,19 @@
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Development, unseen papers} & \multicolumn{4}{c}{Held-out test papers} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+$k$ & Method & RMSE & FAR & TAR & macro & RMSE & FAR & TAR & macro \\
+\midrule
+0 & paper mean only & 5.16 & 1.000 & 1.000 & 1.00 & 7.64 & 1.000 & 1.000 & 1.00 \\
+ & KRR & 5.60 & 0.580 & 0.728 & 0.53 & 8.33 & 0.936 & 0.751 & 0.67 \\
+ & KRR + RI & 5.62 & 0.518 & 0.719 & 0.50 & 7.96 & 0.936 & 0.785 & 0.67 \\
+ & KRR + RI + shift & 5.73 & 0.449 & 0.666 & 0.45 & 7.79 & 0.936 & 0.750 & 0.67 \\
+ & C-TDWR + RI, $\alpha{=}5$ & 6.42 & 0.337 & 0.542 & 0.32 & 7.80 & 0.891 & 0.727 & 0.66 \\
+\midrule
+5 & paper mean only & 4.49 & 0.510 & 0.883 & 0.58 & 4.22 & 0.173 & 0.983 & 0.81 \\
+ & KRR & 3.67 & 0.319 & 0.903 & 0.39 & 3.82 & 0.151 & 0.940 & 0.70 \\
+ & KRR + RI & 3.49 & 0.308 & 0.901 & 0.38 & 3.69 & 0.154 & 0.975 & 0.73 \\
+ & KRR + RI + shift & 3.52 & 0.250 & 0.878 & 0.34 & 3.68 & 0.126 & 0.941 & 0.57 \\
+ & C-TDWR + RI, $\alpha{=}5$ & 3.65 & 0.173 & 0.827 & 0.27 & 3.92 & 0.080 & 0.889 & 0.38 \\
+\bottomrule
+\end{tabular}
